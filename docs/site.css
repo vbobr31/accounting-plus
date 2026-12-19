@@ -6,7 +6,6 @@
   --line: #dedbd3;
   --mist: #f1f3f5;
   --paper: #ffffff;
-  --navy: #11283d;
 }
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: 24px }
@@ -31,7 +30,7 @@ button,.route {
 button:active,.route:active { transform: scale(.98) }
 :focus-visible { outline: 3px solid #477995; outline-offset: 4px }
 .wrap { width: min(1180px,90%); margin-inline: auto }
-.site-header { background: white; border-bottom: 1px solid #e9e6df }
+.site-header { background: white }
 .top,nav,.legal { display: flex; align-items: center; gap: 24px }
 .top { justify-content: space-between; padding-block: 10px }
 .brand { position: relative; width: 112px; height: 70px; overflow: hidden; flex: none }
@@ -39,11 +38,9 @@ button:active,.route:active { transform: scale(.98) }
 nav { font-size: 15px; font-weight: 500; gap: clamp(16px,3vw,42px) }
 nav a,.map-link { transition: color .2s }
 .outline { background: white; border-color: #c7c8c3; color: var(--primary); padding: 10px 18px }
-.hero { background: var(--navy); color: white }
-.hero .label { color: #e2c69e }
-.hero .intro > p:not(.label) { color: #d9e1e8 }
-.hero .intro button { background: #f3e3c9; color: #142a40 }
-.hero .intro button:hover { background: #fff2dc; color: #142a40 }
+.hero {
+  background: linear-gradient(180deg, white, #f3f5f7 48%, white);
+}
 .hero .photo-stage {
   position: relative;
   perspective: 1200px;
@@ -51,14 +48,8 @@ nav a,.map-link { transition: color .2s }
   display: grid;
   margin-block: 36px;
 }
-.photo-stage::before {
-  content: "";
-  position: absolute;
-  inset: 12px -10px -10px 12px;
-  border: 1px solid #dac29b85;
-  pointer-events: none;
-}
-.hero .meeting-image { border-radius: 0; aspect-ratio: auto; align-self: stretch; min-height: 345px }
+
+.hero .meeting-image { border-radius: 6px; aspect-ratio: auto; align-self: stretch; min-height: 345px }
 .hero .hero-layout { gap: 5%; grid-template-columns: 48% 47%; padding-block: 0 }
 .intro { padding-block: clamp(60px,6.5vw,98px) }
 .hero-layout,.feature,.faq,.location { display: grid; align-items: center; gap: clamp(32px,6vw,90px); grid-template-columns: 1.12fr 1fr }
@@ -68,19 +59,19 @@ nav a,.map-link { transition: color .2s }
 .intro > p:not(.label) { margin: 22px 0 30px; max-width: 48ch; font-size: clamp(16px,1.32vw,19px) }
 .ledger-image,.meeting-image { border-radius: 6px; background: center/cover var(--ledger-photo); aspect-ratio: 1.15; width: 100% }
 .meeting-image { background-image: var(--meeting-photo); aspect-ratio: 1.35 }
-.section { padding-block: clamp(56px,6.5vw,94px) }
+.section { padding-block: clamp(36px,4.5vw,68px) }
 .services { margin-top: 36px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4% }
-article { display: flex; flex-direction: column; align-items: flex-start; border-top: 2px solid #a68b67; padding-top: 24px }
+article { display: flex; flex-direction: column; align-items: flex-start; border-top: 1px solid #d2c6b6; padding-top: 24px }
 article p,.feature p:not(.label) { margin: 16px 0 22px }
 .link,.map-link { display: inline-block; color: var(--primary); background: none; border: none; padding: 0; border-radius: 0; text-align: left; font-weight: 600 }
 article .link { margin-top: auto }
-.band { background: var(--mist) }
-footer { background: var(--navy); color: #f7f5ef }
-.legal .link { color: #e3e7e5; font-weight: 500 }
-.legal .link:hover { color: white; text-decoration: underline }
-.legal span { color: #e3e7e5 }
+.band { background: linear-gradient(white, var(--mist) 45%, var(--mist) 55%, white) }
+footer { background: linear-gradient(white, var(--mist)); color: var(--ink) }
+.legal .link { color: var(--primary); font-weight: 500 }
+.legal .link:hover { color: var(--accent); text-decoration: underline }
+.legal span { color: var(--muted) }
 .feature h3 { margin-top: 28px }
-.faq,.location { grid-template-columns: .75fr 1.25fr; border-bottom: 1px solid var(--line) }
+.faq,.location { grid-template-columns: .75fr 1.25fr }
 .faq { align-items: start }
 details { border-bottom: 1px solid var(--line) }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; padding: 20px 0; font-size: 18px; font-weight: 600; list-style: none }
@@ -111,7 +102,7 @@ input,select { display: block; width: 100%; padding: 10px; margin-top: 4px; font
 .field-error,input[aria-invalid] { color: #9f392b; border-color: #9f392b }
 .status,.field-error { font-size: 14px }
 @media (hover:hover) {
-  button:not(.link,.close):hover,.route:hover { background: #315971; color: white; transform: translateY(-2px) }
+  button:not(.link,.close):hover,.route:hover { background: #315971; color: white; transform: none }
   .link:hover,nav a:hover,.map-link:hover,.close:hover { color: var(--accent) }
 }
 @media (max-width: 850px) {
@@ -140,38 +131,33 @@ input,select { display: block; width: 100%; padding: 10px; margin-top: 4px; font
   .intro button { font-size: 15px }
   .intro > p:not(.label) { max-width: 54ch; margin-block: 18px 24px }
 }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(14px) }
-  to { opacity: 1; transform: none }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .intro,.entered,details[open] p,dialog[open] { animation: rise .48s ease-out both }
-  .hero .photo-stage { animation: settle .85s ease-out both }
+
+@media (prefers-reduced-motion: no-preference) {
   .hero .meeting-image {
     transform: rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
-    transition: transform .38s ease-out;
-    box-shadow: 0 16px 36px #0002;
-    backface-visibility: hidden;
+    transition: transform .6s ease-out;
   }
-  .entered article { animation: unfold .68s ease-out backwards }
-  .entered article:nth-child(2) { animation-delay: .09s }
-  .entered article:nth-child(3) { animation-delay: .18s }
-  article { transition: transform .32s, border-color .32s }
-  @media (hover:hover) and (pointer:fine) {
-    article:hover { transform: perspective(920px) translateY(-5px) rotateX(2deg); border-color: var(--primary) }
+  .ledger-image { position: relative; overflow: hidden; isolation: isolate }
+  .ledger-image.entered::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #eae7df00, #fffdf7a6 87%, #ded9cd66);
+    transform-origin: left center;
+    animation: page-turn 1.15s cubic-bezier(.24,.62,.33,1) both;
+    pointer-events: none;
   }
-  dialog[open],details[open] p { animation-duration: .22s }
+  dialog[open], details[open] p { animation: fade-in .18s ease-out }
+}
+@keyframes page-turn {
+  from { transform: perspective(1300px) rotateY(0); opacity: .85 }
+  to { transform: perspective(1300px) rotateY(-88deg); opacity: 0 }
+}
+@keyframes fade-in {
+  from { opacity: 0 }
+  to { opacity: 1 }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto }
   *,*::after { transition: none !important }
-}
-
-@keyframes settle {
-  from { transform: perspective(1200px) rotateY(-10deg) translateY(12px); opacity: 0 }
-  to { transform: none; opacity: 1 }
-}
-@keyframes unfold {
-  from { transform: perspective(920px) rotateX(-10deg) translateY(16px); opacity: 0 }
-  to { transform: none; opacity: 1 }
 }
