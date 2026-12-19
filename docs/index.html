@@ -6,7 +6,7 @@
 <meta name="description" content="Бухгалтер Плюс в Курске. Бухгалтерское сопровождение ИП и ООО, отчётность и налоговые консультации. Компания зарегистрирована в 2011 году.">
 <meta name="theme-color" content="#ffffff">
 <title>Бухгалтер Плюс — бухгалтерские услуги в Курске</title>
-<link rel="stylesheet" href="./site.css?v=10">
+<link rel="stylesheet" href="./site.css?v=11">
 <link rel="stylesheet" href="./photos.css">
 <script type="module" src="./app.js?v=2"></script>
 </head>
@@ -30,7 +30,7 @@
       <p>С 2011 года ведём бухгалтерский учёт, готовим отчётность и консультируем предпринимателей и руководителей компаний по вопросам налогообложения.</p>
       <button data-book>Записаться на консультацию <span aria-hidden="true">↗</span></button>
     </div>
-    <div class="meeting-image" aria-hidden="true"></div>
+    <div class="photo-stage" aria-hidden="true"><div class="meeting-image"></div></div>
   </div>
 </section>
 <section class="wrap section" id="services">
@@ -106,6 +106,24 @@
 </form></div></dialog>
 <dialog id="policy" aria-labelledby="policy-title"><div class="modal"><button class="close" type="button" aria-label="Закрыть">×</button><h2 id="policy-title">Политика конфиденциальности</h2><p>Текст будет добавлен перед запуском записи.</p></div></dialog>
 <script type="module">
+  const stage = document.querySelector('.photo-stage');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
+  function resetTilt() {
+    stage.style.removeProperty('--tilt-x');
+    stage.style.removeProperty('--tilt-y');
+  }
+  stage.addEventListener('pointermove', event => {
+    if (!motion.matches || event.pointerType === 'touch') return;
+    const rect = stage.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    stage.style.setProperty('--tilt-x', (-y * 6).toFixed(2) + 'deg');
+    stage.style.setProperty('--tilt-y', (x * 8).toFixed(2) + 'deg');
+  });
+  stage.addEventListener('pointerleave', resetTilt);
+  stage.addEventListener('pointercancel', resetTilt);
+  motion.addEventListener('change', resetTilt);
+
   const floating = document.querySelector('.floating');
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
