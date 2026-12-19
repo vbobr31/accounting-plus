@@ -6,7 +6,7 @@
 <meta name="description" content="Бухгалтер Плюс в Курске. Бухгалтерское сопровождение ИП и ООО, отчётность и налоговые консультации. Компания зарегистрирована в 2011 году.">
 <meta name="theme-color" content="#ffffff">
 <title>Бухгалтер Плюс — бухгалтерские услуги в Курске</title>
-<link rel="stylesheet" href="./site.css?v=11">
+<link rel="stylesheet" href="./site.css?v=12">
 <link rel="stylesheet" href="./photos.css">
 <script type="module" src="./app.js?v=2"></script>
 </head>
@@ -117,8 +117,8 @@
     const rect = stage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
-    stage.style.setProperty('--tilt-x', (-y * 6).toFixed(2) + 'deg');
-    stage.style.setProperty('--tilt-y', (x * 8).toFixed(2) + 'deg');
+    stage.style.setProperty('--tilt-x', (-y * 2).toFixed(2) + 'deg');
+    stage.style.setProperty('--tilt-y', (x * 3).toFixed(2) + 'deg');
   });
   stage.addEventListener('pointerleave', resetTilt);
   stage.addEventListener('pointercancel', resetTilt);
@@ -135,6 +135,6 @@
       }
     }
   });
-  document.querySelectorAll('.hero, .section').forEach(section => observer.observe(section));
+  document.querySelectorAll('.hero, .ledger-image').forEach(section => observer.observe(section));
 </script>
 </body></html>
