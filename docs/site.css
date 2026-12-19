@@ -44,7 +44,21 @@ nav a,.map-link { transition: color .2s }
 .hero .intro > p:not(.label) { color: #d9e1e8 }
 .hero .intro button { background: #f3e3c9; color: #142a40 }
 .hero .intro button:hover { background: #fff2dc; color: #142a40 }
-.hero .meeting-image { border-radius: 0; aspect-ratio: auto; align-self: stretch; min-height: 390px }
+.hero .photo-stage {
+  position: relative;
+  perspective: 1200px;
+  align-self: stretch;
+  display: grid;
+  margin-block: 36px;
+}
+.photo-stage::before {
+  content: "";
+  position: absolute;
+  inset: 12px -10px -10px 12px;
+  border: 1px solid #dac29b85;
+  pointer-events: none;
+}
+.hero .meeting-image { border-radius: 0; aspect-ratio: auto; align-self: stretch; min-height: 345px }
 .hero .hero-layout { gap: 5%; grid-template-columns: 48% 47%; padding-block: 0 }
 .intro { padding-block: clamp(60px,6.5vw,98px) }
 .hero-layout,.feature,.faq,.location { display: grid; align-items: center; gap: clamp(32px,6vw,90px); grid-template-columns: 1.12fr 1fr }
@@ -112,6 +126,7 @@ input,select { display: block; width: 100%; padding: 10px; margin-top: 4px; font
 @media (max-width: 700px) {
   .hero-layout,.feature,.faq,.location { grid-template-columns: minmax(0,1fr); gap: 28px }
   .hero .hero-layout { grid-template-columns: minmax(0,1fr); gap: 0 }
+  .hero .photo-stage { margin: 0 0 30px; }
   .hero .meeting-image { min-height: 0; aspect-ratio: 2.15; width: 100%; background-position: center 56% }
   .intro { padding-block: 40px 32px }
   h1 { font-size: clamp(36px,10.7vw,57px) }
@@ -131,10 +146,32 @@ input,select { display: block; width: 100%; padding: 10px; margin-top: 4px; font
 }
 @media (prefers-reduced-motion:no-preference) {
   .intro,.entered,details[open] p,dialog[open] { animation: rise .48s ease-out both }
-  .hero .meeting-image { animation: rise .65s .09s ease-out both }
+  .hero .photo-stage { animation: settle .85s ease-out both }
+  .hero .meeting-image {
+    transform: rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+    transition: transform .38s ease-out;
+    box-shadow: 0 16px 36px #0002;
+    backface-visibility: hidden;
+  }
+  .entered article { animation: unfold .68s ease-out backwards }
+  .entered article:nth-child(2) { animation-delay: .09s }
+  .entered article:nth-child(3) { animation-delay: .18s }
+  article { transition: transform .32s, border-color .32s }
+  @media (hover:hover) and (pointer:fine) {
+    article:hover { transform: perspective(920px) translateY(-5px) rotateX(2deg); border-color: var(--primary) }
+  }
   dialog[open],details[open] p { animation-duration: .22s }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto }
   *,*::after { transition: none !important }
+}
+
+@keyframes settle {
+  from { transform: perspective(1200px) rotateY(-10deg) translateY(12px); opacity: 0 }
+  to { transform: none; opacity: 1 }
+}
+@keyframes unfold {
+  from { transform: perspective(920px) rotateX(-10deg) translateY(16px); opacity: 0 }
+  to { transform: none; opacity: 1 }
 }
